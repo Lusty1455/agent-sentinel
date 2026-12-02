@@ -1,0 +1,523 @@
+window.sentinel-overlay {
+    background-color: transparent;
+}
+
+.backdrop {
+    background-color: transparent;
+}
+
+window.mode-toast .backdrop {
+    background-color: transparent;
+}
+
+.panel {
+    background-color: rgba(250, 248, 255, 0.97);
+    border: 1px solid rgba(124, 58, 237, 0.22);
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-top: 0px;
+    min-width: 580px;
+    box-shadow: 0 14px 40px rgba(30, 20, 60, 0.18);
+}
+
+.toast-bar-label {
+    color: #5b21b6;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.toast-countdown {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.conn-dot {
+    border-radius: 999px;
+    min-width: 8px;
+    min-height: 8px;
+}
+
+.conn-dot-online {
+    background-color: #22c55e;
+}
+
+.conn-dot-offline {
+    background-color: #ef4444;
+}
+
+.tab-btn {
+    background-color: rgba(237, 233, 254, 0.65);
+    color: #475569;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tab-btn:hover {
+    background-color: rgba(221, 214, 254, 0.85);
+}
+
+.tab-btn.active {
+    background-color: rgba(124, 58, 237, 0.14);
+    color: #5b21b6;
+    border: 1.5px solid #7c3aed;
+}
+
+.header-btn-soft {
+    background-color: rgba(196, 181, 253, 0.55);
+    color: #3b0764;
+    border: 1px solid rgba(124, 58, 237, 0.18);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.header-btn-soft:hover {
+    background-color: rgba(196, 181, 253, 0.8);
+}
+
+.header-btn-soft.active {
+    background-color: #7c3aed;
+    color: #ffffff;
+    border-color: #6d28d9;
+}
+
+.close-btn {
+    background-color: rgba(226, 232, 240, 0.75);
+    color: #334155;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.close-btn:hover {
+    background-color: rgba(203, 213, 225, 0.9);
+}
+
+.group-header-row {
+    margin-top: 4px;
+    margin-bottom: 2px;
+}
+
+.group-dot {
+    border-radius: 999px;
+    min-width: 7px;
+    min-height: 7px;
+}
+
+.dot-running {
+    background-color: #3b82f6;
+}
+
+.dot-waiting {
+    background-color: #f59e0b;
+}
+
+.dot-completed {
+    background-color: #22c55e;
+}
+
+.dot-failed {
+    background-color: #ef4444;
+}
+
+.dot-idle {
+    background-color: #94a3b8;
+}
+
+.group-title {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.session-card {
+    background-color: rgba(221, 214, 243, 0.72);
+    border: 1.5px solid rgba(109, 40, 217, 0.45);
+    border-radius: 14px;
+    padding: 11px 13px;
+}
+
+.session-card:hover {
+    background-color: rgba(212, 202, 242, 0.88);
+    border-color: rgba(109, 40, 217, 0.75);
+}
+
+.session-card.waiting {
+    background-color: rgba(254, 243, 199, 0.85);
+    border-color: #d97706;
+}
+
+.session-card.waiting:hover {
+    background-color: rgba(253, 230, 138, 0.9);
+}
+
+.session-card.running {
+    border-color: rgba(59, 130, 246, 0.65);
+}
+
+.session-card.failed {
+    background-color: rgba(254, 226, 226, 0.85);
+    border-color: #dc2626;
+}
+
+.icon-box {
+    background-color: #ffffff;
+    border-radius: 11px;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    min-width: 42px;
+    min-height: 42px;
+}
+
+.icon-fallback-text {
+    color: #5b21b6;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.project-conv-title {
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.status-chip {
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.chip-running {
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #1d4ed8;
+}
+
+.chip-completed {
+    background-color: rgba(34, 197, 94, 0.16);
+    color: #15803d;
+}
+
+.chip-waiting {
+    background-color: rgba(245, 158, 11, 0.22);
+    color: #b45309;
+}
+
+.chip-failed {
+    background-color: rgba(239, 68, 68, 0.18);
+    color: #b91c1c;
+}
+
+.chip-idle {
+    background-color: rgba(148, 163, 184, 0.22);
+    color: #475569;
+}
+
+.card-user-input {
+    color: #1e293b;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+.card-summary {
+    color: #475569;
+    font-size: 11.5px;
+    margin-top: 2px;
+}
+
+.card-summary.waiting-text {
+    color: #b45309;
+    font-weight: 600;
+}
+
+.card-summary.failed-text {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.meta-text {
+    color: #475569;
+    font-size: 11px;
+    font-family: monospace;
+}
+
+.app-chip {
+    background-color: rgba(191, 219, 254, 0.65);
+    color: #2563eb;
+    border-radius: 7px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.btn-approve {
+    background-color: #16a34a;
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-approve:hover {
+    background-color: #15803d;
+}
+
+.btn-deny {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-deny:hover {
+    background-color: #b91c1c;
+}
+
+.btn-clear {
+    background-color: #6d28d9;
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-clear:hover {
+    background-color: #5b21b6;
+}
+
+.question-entry {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
+.settings-card {
+    background-color: rgba(237, 233, 254, 0.55);
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.settings-row-title {
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-row-desc {
+    color: #64748b;
+    font-size: 11.5px;
+}
+
+.agent-path-label {
+    color: #475569;
+    font-size: 11px;
+    font-family: monospace;
+    background-color: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(124, 58, 237, 0.14);
+    border-radius: 7px;
+    padding: 3px 8px;
+}
+
+.priority-badge {
+    background-color: rgba(124, 58, 237, 0.14);
+    color: #5b21b6;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.empty-state {
+    color: #64748b;
+    font-size: 13px;
+    padding: 26px 12px;
+}
+
+.footer-hint {
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ==================== Dark Mode Adaptation ==================== */
+window.theme-dark .backdrop {
+    background-color: transparent;
+}
+
+window.theme-dark.mode-toast .backdrop {
+    background-color: transparent;
+}
+
+window.theme-dark .panel {
+    background-color: rgba(20, 22, 34, 0.95);
+    border-color: rgba(167, 139, 250, 0.24);
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55);
+}
+
+window.theme-dark .toast-bar-label {
+    color: #ddd6fe;
+}
+
+window.theme-dark .toast-countdown {
+    color: #94a3b8;
+}
+
+window.theme-dark .tab-btn {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+window.theme-dark .tab-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+window.theme-dark .tab-btn.active {
+    background-color: rgba(139, 92, 246, 0.25);
+    color: #ffffff;
+    border-color: #a78bfa;
+}
+
+window.theme-dark .header-btn-soft {
+    background-color: rgba(139, 92, 246, 0.25);
+    color: #ede9fe;
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+window.theme-dark .close-btn {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+window.theme-dark .group-title {
+    color: #e2e8f0;
+}
+
+window.theme-dark .session-card {
+    background-color: rgba(36, 34, 56, 0.88);
+    border-color: rgba(167, 139, 250, 0.45);
+}
+
+window.theme-dark .session-card:hover {
+    background-color: rgba(46, 44, 72, 0.94);
+    border-color: rgba(167, 139, 250, 0.72);
+}
+
+window.theme-dark .session-card.waiting {
+    background-color: rgba(54, 42, 22, 0.75);
+    border-color: rgba(250, 204, 21, 0.65);
+}
+
+window.theme-dark .session-card.failed {
+    background-color: rgba(62, 24, 34, 0.78);
+    border-color: rgba(248, 113, 113, 0.65);
+}
+
+window.theme-dark .icon-box {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+window.theme-dark .icon-fallback-text {
+    color: #ddd6fe;
+}
+
+window.theme-dark .project-conv-title {
+    color: #f8fafc;
+}
+
+window.theme-dark .chip-running {
+    background-color: rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+}
+
+window.theme-dark .chip-completed {
+    background-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+window.theme-dark .chip-waiting {
+    background-color: rgba(250, 204, 21, 0.25);
+    color: #fde047;
+}
+
+window.theme-dark .chip-failed {
+    background-color: rgba(244, 63, 94, 0.25);
+    color: #fda4af;
+}
+
+window.theme-dark .chip-idle {
+    background-color: rgba(148, 163, 184, 0.22);
+    color: #cbd5e1;
+}
+
+window.theme-dark .card-user-input {
+    color: #e2e8f0;
+}
+
+window.theme-dark .card-summary {
+    color: #94a3b8;
+}
+
+window.theme-dark .card-summary.waiting-text {
+    color: #fde047;
+}
+
+window.theme-dark .card-summary.failed-text {
+    color: #fda4af;
+}
+
+window.theme-dark .meta-text {
+    color: #94a3b8;
+}
+
+window.theme-dark .app-chip {
+    background-color: rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+}
+
+window.theme-dark .question-entry {
+    background-color: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+window.theme-dark .settings-card {
+    background-color: rgba(36, 34, 56, 0.82);
+    border-color: rgba(167, 139, 250, 0.24);
+}
+
+window.theme-dark .settings-row-title {
+    color: #f8fafc;
+}
+
+window.theme-dark .settings-row-desc,
+window.theme-dark .empty-state,
+window.theme-dark .footer-hint {
+    color: #94a3b8;
+}
+
+window.theme-dark .agent-path-label {
+    color: #cbd5e1;
+    background-color: rgba(15, 23, 42, 0.72);
+    border-color: rgba(167, 139, 250, 0.22);
+}
+
+window.theme-dark .priority-badge {
+    background-color: rgba(139, 92, 246, 0.28);
+    color: #ddd6fe;
+}

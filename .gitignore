@@ -1,0 +1,37 @@
+# Local runtime artifacts
+*.log
+*.tmp
+agent-sentinel-*.png
+
+# Python runtime/test artifacts
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local agent and workflow metadata
+.agents/
+.codex/
+.sisyphus/
+.trellis/
+.claude/
+CLAUDE.md
+skills-lock.json
+
+# Local scratch files
+dev.sh
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.cursor/
+
+# Rust build artifacts
+agent-sentinel-ui/target/
+
+# Python & Arch Linux packaging artifacts
+daemon/dist/
+daemon/build/
+*.egg-info/
+*.pkg.tar.*
+/pkg/
+/src/

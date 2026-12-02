@@ -1,0 +1,11 @@
+// Add to ~/.config/waybar/config.jsonc
+{
+  "custom/agent-sentinel": {
+    "exec": "agent-sentinel-ui status --format waybar",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "agent-sentinel-ui toggle",
+    "on-click-right": "agent-sentinel-ui show",
+    "tooltip": true
+  }
+}

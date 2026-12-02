@@ -1,0 +1,14 @@
+[Unit]
+Description=Agent Sentinel Independent Wayland Overlay UI
+PartOf=graphical-session.target
+After=graphical-session.target agent-sentineld.service
+Requisite=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/agent-sentinel-ui run
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

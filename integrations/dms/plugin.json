@@ -1,0 +1,13 @@
+{
+  "id": "agentSentinel",
+  "name": "Agent Sentinel",
+  "description": "Lightweight DankBar status indicator pill for standalone Agent Sentinel",
+  "version": "0.1.0-beta",
+  "author": "Lusty1455",
+  "icon": "terminal",
+  "type": "widget",
+  "capabilities": ["dankbar-widget"],
+  "component": "./AgentSentinelWidget.qml",
+  "requires_dms": ">=1.4.0",
+  "permissions": []
+}

@@ -1,0 +1,30 @@
+/* Add to ~/.config/waybar/style.css */
+#custom-agent-sentinel {
+  padding: 2px 12px;
+  margin: 4px 4px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgba(30, 41, 59, 0.72);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+#custom-agent-sentinel.running {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+#custom-agent-sentinel.waiting {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+#custom-agent-sentinel.completed {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+#custom-agent-sentinel.disconnected {
+  color: #94a3b8;
+  opacity: 0.7;
+}

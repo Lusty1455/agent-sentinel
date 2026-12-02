@@ -1,0 +1,19 @@
+[package]
+name = "agent-sentinel-ui"
+version = "0.1.0-beta"
+edition = "2021"
+description = "Agent Sentinel standalone Wayland overlay UI (GTK4 + gtk4-layer-shell)"
+
+[dependencies]
+async-channel = "2"
+gtk4 = { version = "0.11", features = ["v4_10"] }
+gtk4-layer-shell = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
