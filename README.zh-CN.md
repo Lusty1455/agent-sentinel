@@ -31,6 +31,7 @@
 | **非侵入式动态提醒（3s 自动收起）** | 任务**完成**时轻柔弹出并在 3 秒后自动收起（鼠标悬停暂停倒计时）；任务**意外失败/暂停中断**时，自动检测当前聚焦窗口，仅在聚焦于非 Agent 窗口时弹出提醒。 |
 | **交互式审批与问答** | 遇到审批或提问请求时自动展开交互卡片：支持键盘快捷键（`Esc` 关闭、`1`–`4` 切换分类、`a`/`d` 快速审批）及内嵌回复框；交互按钮与卡片跳转区物理隔离，杜绝误触。 |
 | **桌面端优先多 Agent 监听** | 内置 `agent-sentineld` 异步守护进程与通用桥接器，支持在设置面板中按 Agent 独立开关通知、切换「桌面端优先 / CLI 优先」，并通过原生目录选择器绑定 **Antigravity (AGY)**、**Claude**、**Codex**、**Pi Agent**、**OpenCode** 及其他 CLI。 |
+| **GitHub Actions 监控（REST API）** | 可在 `~/.config/agent-sentinel/config.json` 的 `agents.github_actions` 中配置监控仓库（`enabled`、`path` 如 `owner/repo,owner/other`，可选环境变量 `GITHUB_TOKEN` / `GH_TOKEN` 提高限额），点击卡片通过 `xdg-open` 在浏览器打开对应 Run 页面。 |
 | **PipeWire 专属提示音引擎** | 内置 48kHz 立体声合成和弦 WAV（`pw-play` / `paplay`），具备状态跃迁去抖与 `~/.config/agent-sentinel/sounds/` 自定义音频覆盖能力。 |
 | **标准状态接口与可选栏集成** | 原生提供 `agent-sentinel-ui status --format waybar` 与 `$XDG_RUNTIME_DIR/agent-sentinel-status.json`，并在 [`integrations/`](integrations/) 附带 Waybar 与 DMS 可选集成示例。 |
 

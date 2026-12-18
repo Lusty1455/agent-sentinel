@@ -35,6 +35,7 @@
 | **Non-Blocking 3s Dynamic Alerts** | Unconditional lightweight completion toast that auto-hides after 3s (pausing on pointer hover); focus-aware interruption toast (`failed` / `error` / `cancelled`) when you are outside the agent window. |
 | **Interactive Approvals & Questions** | Auto-expands on pending permissions or prompts with keyboard shortcuts (`Esc`, `1`–`4` tabs, `a`/`d` approve/deny), inline reply box, and click-isolated card bodies (`focus_session`). |
 | **Desktop-First Multi-Agent Watchers** | Per-agent notification toggles, `Desktop First` / `CLI First` mode switches, and native `gtk4::FileDialog` folder pickers for **Antigravity (AGY)**, **Claude**, **Codex**, **Pi Agent**, **OpenCode**, and custom CLIs. |
+| **GitHub Actions Monitoring (REST API)** | Optional polling of GitHub Actions workflow runs via `agents.github_actions` in `~/.config/agent-sentinel/config.json` (`enabled`, `path` e.g. `owner/repo,owner/other`, optional `GITHUB_TOKEN` / `GH_TOKEN`); clicking a run card opens it via `xdg-open`. |
 | **PipeWire Chime Engine** | Built-in 48kHz stereo synthesized WAV alerts (`pw-play` / `paplay`) with transition debouncing and user overrides in `~/.config/agent-sentinel/sounds/`. |
 | **Decoupled Status & Bar Integrations** | Outputs `agent-sentinel-ui status --format waybar` JSON and `$XDG_RUNTIME_DIR/agent-sentinel-status.json`, with optional snippets in [`integrations/`](integrations/). |
 

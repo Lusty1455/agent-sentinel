@@ -22,6 +22,7 @@ from urllib.parse import unquote, urlparse
 from .activation import SessionActivator
 from .claude_adapter import ClaudeSessionAdapter
 from .codex_adapter import CodexSessionAdapter
+from .github_actions import GitHubActionsAdapter, parse_github_actions_config
 from .protocol import EventEnvelope, build_snapshot, default_socket_path, from_json_line, now_iso, to_json_line
 from .store import ContractError, InMemoryDaemonStore
 
@@ -42,6 +43,8 @@ class Phase0Daemon:
         self._monitor_task: asyncio.Task[None] | None = None
         self._watcher_task: asyncio.Task[None] | None = None
         self._agents_watcher_task: asyncio.Task[None] | None = None
+        self._gha_adapter = GitHubActionsAdapter()
+        self._gha_watcher_task: asyncio.Task[None] | None = None
         self._v3_cfg_cache: tuple[float, int, dict[str, Any]] | None = None
 
     async def start(self) -> None:
@@ -55,6 +58,7 @@ class Phase0Daemon:
         self._monitor_task = asyncio.create_task(self._lifecycle_monitor_loop())
         self._watcher_task = asyncio.create_task(self._antigravity_watcher_loop())
         self._agents_watcher_task = asyncio.create_task(self._other_agents_watcher_loop())
+        self._gha_watcher_task = asyncio.create_task(self._github_actions_watcher_loop())
 
     async def serve_forever(self) -> None:
         if self.server is None:
@@ -78,6 +82,11 @@ class Phase0Daemon:
             with contextlib.suppress(asyncio.CancelledError):
                 await self._agents_watcher_task
             self._agents_watcher_task = None
+        if self._gha_watcher_task is not None:
+            self._gha_watcher_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await self._gha_watcher_task
+            self._gha_watcher_task = None
         for writer in list(self.subscribers):
             writer.close()
             with contextlib.suppress(ConnectionError, OSError):
@@ -327,6 +336,36 @@ class Phase0Daemon:
                 break
             except Exception as exc:
                 sys.stderr.write(f"[agent-sentineld] _other_agents_watcher_loop error: {exc}\n")
+
+    async def _github_actions_watcher_loop(self) -> None:
+        """热加载配置并轮询 GitHub Actions workflow runs 状态"""
+        last_poll_ts = 0.0
+        while True:
+            try:
+                await asyncio.sleep(5.0)
+                agents_cfg = self._load_v3_agents_config()
+                cfg = parse_github_actions_config(agents_cfg)
+                if not cfg.enabled or not cfg.repos:
+                    continue
+                now = time.time()
+                if last_poll_ts and (now - last_poll_ts) < cfg.poll_interval_secs:
+                    continue
+                last_poll_ts = now
+                events = await asyncio.to_thread(self._gha_adapter.poll_once, cfg, now)
+                if not events:
+                    continue
+                patches: list[dict[str, Any]] = []
+                for ev in events:
+                    try:
+                        patches.extend(self.store.apply_event(ev))
+                    except ContractError:
+                        continue
+                if patches:
+                    await self._broadcast(patches)
+            except asyncio.CancelledError:
+                break
+            except Exception as exc:
+                sys.stderr.write(f"[agent-sentineld] _github_actions_watcher_loop error: {exc}\n")
 
     async def _antigravity_watcher_loop(self) -> None:
         """后台轮询 Antigravity 会话 transcript 日志，实现思考中 (running) 零延迟自动捕获"""

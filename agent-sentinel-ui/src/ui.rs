@@ -1312,6 +1312,54 @@ fn build_settings_view(
         agents_card.append(&block);
     }
 
+    // GitHub Actions (REST API)
+    {
+        let block = gtk4::Box::new(gtk4::Orientation::Vertical, 5);
+
+        let top = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
+        let title_lbl = gtk4::Label::new(Some("GitHub Actions (REST API)"));
+        title_lbl.add_css_class("settings-row-title");
+        title_lbl.set_xalign(0.0);
+        title_lbl.set_hexpand(true);
+
+        let sw = gtk4::Switch::new();
+        sw.set_active(cfg_snap.agents.github_actions.enabled);
+        sw.set_valign(gtk4::Align::Center);
+        {
+            let state_c = state.clone();
+            sw.connect_state_set(move |_, active| {
+                let mut st = state_c.borrow_mut();
+                st.config.agents.github_actions.enabled = active;
+                save_config(&st.config);
+                glib::Propagation::Proceed
+            });
+        }
+
+        top.append(&title_lbl);
+        top.append(&sw);
+        block.append(&top);
+
+        let bottom = gtk4::Box::new(gtk4::Orientation::Horizontal, 6);
+        let entry = gtk4::Entry::new();
+        entry.add_css_class("question-entry");
+        entry.set_hexpand(true);
+        entry.set_placeholder_text(Some(
+            "owner/repo（多个用逗号分隔，如 Lusty1455/agent-sentinel）",
+        ));
+        entry.set_text(&cfg_snap.agents.github_actions.path);
+        {
+            let state_c = state.clone();
+            entry.connect_changed(move |e| {
+                let mut st = state_c.borrow_mut();
+                st.config.agents.github_actions.path = e.text().trim().to_string();
+                save_config(&st.config);
+            });
+        }
+        bottom.append(&entry);
+        block.append(&bottom);
+        agents_card.append(&block);
+    }
+
     agents_card.append(&make_switch_row(
         "其他 CLI Agent 通知",
         "控制 Gemini CLI / Agents Spy / Cursor 等其余 CLI 的弹窗与提示音",

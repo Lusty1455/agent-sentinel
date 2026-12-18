@@ -10,11 +10,22 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+from .github_actions import is_valid_github_url
 from .protocol import Session
 
 
 class SessionActivator:
     def focus(self, session: Session) -> dict[str, Any]:
+        if session.provider == "github-actions" and is_valid_github_url(session.workspace_hint or ""):
+            url = session.workspace_hint or ""
+            subprocess.Popen(
+                ["xdg-open", url],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            return {"accepted": True, "opened_url": url}
+
         window = self._matching_niri_window(session)
         if window is None:
             wez_result = self._activate_wezterm_pane(session)

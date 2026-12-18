@@ -28,6 +28,7 @@ pub struct AgentsConfig {
     pub codex: AgentWatchConfig,
     pub pi: AgentWatchConfig,
     pub opencode: AgentWatchConfig,
+    pub github_actions: AgentWatchConfig,
     pub other_cli: bool,
 }
 
@@ -109,6 +110,11 @@ impl Default for AgentsConfig {
                 ),
                 priority_mode: "desktop".to_string(),
             },
+            github_actions: AgentWatchConfig {
+                enabled: false,
+                path: String::new(),
+                priority_mode: "desktop".to_string(),
+            },
             other_cli: true,
         }
     }
@@ -148,6 +154,7 @@ impl UiConfig {
             "codex" | "openai" => self.agents.codex.enabled,
             "pi" => self.agents.pi.enabled,
             "opencode" => self.agents.opencode.enabled,
+            "github-actions" | "github_actions" | "github" => self.agents.github_actions.enabled,
             _ => self.agents.other_cli,
         }
     }
@@ -212,5 +219,35 @@ mod tests {
         assert_eq!(cfg.agents.codex.priority_mode, "desktop");
         assert!(cfg.is_provider_enabled("claude"));
         assert!(cfg.is_provider_enabled("gemini"));
+        assert!(!cfg.agents.github_actions.enabled);
+        assert!(!cfg.is_provider_enabled("github-actions"));
+    }
+
+    #[test]
+    fn backward_compatible_deserialization_without_github_actions() {
+        let raw = r#"{
+            "auto_hide_secs": 3,
+            "popup_on_complete": true,
+            "popup_on_interrupt_unfocused": true,
+            "show_output_summary": false,
+            "sound_enabled": true,
+            "theme_mode": "system",
+            "agents": {
+                "agy": { "enabled": true, "path": "/tmp/agy", "priority_mode": "desktop" },
+                "claude": { "enabled": true, "path": "", "priority_mode": "desktop" },
+                "codex": { "enabled": true, "path": "", "priority_mode": "desktop" },
+                "pi": { "enabled": true, "path": "", "priority_mode": "desktop" },
+                "opencode": { "enabled": true, "path": "", "priority_mode": "desktop" },
+                "other_cli": true
+            }
+        }"#;
+        let cfg: UiConfig = serde_json::from_str(raw).expect("deserialize legacy config");
+        assert!(!cfg.agents.github_actions.enabled);
+        assert!(cfg.agents.github_actions.path.is_empty());
+        assert_eq!(cfg.agents.github_actions.priority_mode, "desktop");
+        assert!(!cfg.is_provider_enabled("github-actions"));
+        assert!(!cfg.is_provider_enabled("github_actions"));
+        assert!(!cfg.is_provider_enabled("github"));
+        assert!(cfg.is_provider_enabled("agy"));
     }
 }

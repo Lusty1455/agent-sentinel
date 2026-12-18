@@ -252,6 +252,7 @@ pub fn provider_display_name(provider: &str, terminal_app: Option<&str>) -> Stri
         "gemini" => "Gemini".to_string(),
         "cursor" => "Cursor".to_string(),
         "agents-spy" => "Agents Spy".to_string(),
+        "github-actions" | "github_actions" => "GitHub Actions".to_string(),
         "" => terminal_app
             .map(str::trim)
             .filter(|s| !s.is_empty())
@@ -301,6 +302,9 @@ pub fn icon_path_for_provider(provider_key: &str, terminal_app: Option<&str>) ->
         }
         "agents-spy" => {
             candidates.push(provider_dir.join("agents-spy.svg"));
+        }
+        "github-actions" | "github_actions" | "github" => {
+            candidates.push(provider_dir.join("github.svg"));
         }
         _ => {}
     }
@@ -1095,5 +1099,61 @@ mod tests {
         let filtered = filter_snapshot_for_notifications(&snap, |p| p == "agy");
         assert_eq!(filtered.sessions.len(), 1);
         assert_eq!(filtered.sessions[0].session_id, "s-agy");
+    }
+
+    #[test]
+    fn github_actions_display_name_and_icon_resolution() {
+        assert_eq!(
+            provider_display_name("github-actions", None),
+            "GitHub Actions"
+        );
+        assert_eq!(
+            provider_display_name("github_actions", None),
+            "GitHub Actions"
+        );
+        let icon = icon_path_for_provider("github-actions", None)
+            .expect("github-actions icon should resolve");
+        assert_eq!(
+            icon,
+            icon_path_for_provider("github_actions", None).unwrap()
+        );
+        assert_eq!(icon, icon_path_for_provider("github", None).unwrap());
+        let assets = find_assets_dir().expect("assets dir");
+        if assets.join("provider-icons/github.svg").is_file() {
+            assert!(icon.ends_with("provider-icons/github.svg"), "got {icon:?}");
+        } else {
+            // Installed asset copies without github.svg fall back to terminal.svg.
+            assert!(
+                icon.ends_with("provider-icons/terminal.svg"),
+                "got {icon:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn filters_github_actions_when_disabled() {
+        let snap = Snapshot {
+            sessions: vec![
+                Session {
+                    session_id: "s-gha".into(),
+                    provider: "github-actions".into(),
+                    status: "completed".into(),
+                    ..Default::default()
+                },
+                Session {
+                    session_id: "s-agy".into(),
+                    provider: "agy".into(),
+                    status: "completed".into(),
+                    ..Default::default()
+                },
+            ],
+            ..Default::default()
+        };
+        let disabled = filter_snapshot_for_notifications(&snap, |p| p != "github-actions");
+        assert_eq!(disabled.sessions.len(), 1);
+        assert_eq!(disabled.sessions[0].session_id, "s-agy");
+
+        let enabled = filter_snapshot_for_notifications(&snap, |_| true);
+        assert_eq!(enabled.sessions.len(), 2);
     }
 }

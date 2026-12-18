@@ -9,6 +9,7 @@ Agent Sentinel splits backend state aggregation from the Wayland UI overlay into
    - Background loops:
      - `_antigravity_watcher_loop`: Backward-scans Antigravity `transcript.jsonl` files, resolves conversation titles & workspace URIs from `conversation_summaries.db`, enforces monotonic turn-step constraints, and retires paused turns after `AGY_IDLE_TIMEOUT`.
      - `_other_agents_watcher_loop`: Hot-reloads `~/.config/agent-sentinel/config.json` and tails recent `.jsonl` logs from user-configured Claude and Codex paths via `ClaudeSessionAdapter` and `CodexSessionAdapter` with desktop-first window binding.
+     - `_github_actions_watcher_loop`: Polls GitHub Actions workflow runs via `github_actions.py` using the GitHub REST API (`/repos/{owner}/{repo}/actions/runs`) with `ETag`/`If-None-Match` conditional requests, `GITHUB_TOKEN`/`GH_TOKEN` auth, and rate-limit backoff; clicking a session opens the run URL in the browser via `xdg-open`.
      - `_lifecycle_monitor_loop`: Prunes closed Niri windows, closed Kitty tabs, and expired completed sessions.
    - `activation.py`: Discovers `NIRI_SOCKET` dynamically if missing from systemd user env, focuses matching Niri windows, and activates Kitty tabs / WezTerm panes.
    - `store.py`: In-memory event-sourced session/task/interaction/activity store.
